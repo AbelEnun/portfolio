@@ -1,0 +1,1609 @@
+/* ===== ULTIMATE SKILLS CSS ===== */
+:root {
+  --skill-primary: #000000;
+  --skill-secondary: #ffffff;
+  --skill-accent: #00ff88;
+  --skill-frontend: #61DAFB;
+  --skill-backend: #339933;
+  --skill-tools: #FF9900;
+  --skill-soft: #9B59B6;
+  
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: rgba(0, 0, 0, 0.2);
+  
+  --transition: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ===== SKILLS SECTION ===== */
+.skills-section {
+  position: relative;
+  padding: 8rem 5%;
+  background: linear-gradient(
+    135deg,
+    #000000 0%,
+    #0a0a0a 50%,
+    #000000 100%
+  );
+  color: var(--skill-secondary);
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* Background Effects */
+.skills-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.circuit-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(96, 218, 251, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 218, 251, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, transparent 30%, black 70%);
+  animation: gridMove 20s linear infinite;
+}
+
+.data-streams {
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(96, 218, 251, 0.05) 2px,
+      rgba(96, 218, 251, 0.05) 4px
+    );
+  opacity: 0.1;
+  animation: scrollUp 30s linear infinite;
+}
+
+.skill-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.skill-particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color, var(--skill-accent));
+  border-radius: 50%;
+  left: var(--x);
+  top: var(--y);
+  opacity: 0;
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: 
+    floatParticle var(--duration) ease-in-out infinite,
+    pulse 2s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.skill-burst-particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px var(--color));
+  animation: 
+    burstOut 1s ease-out forwards,
+    fadeOut 1s ease-out forwards;
+  transform: 
+    translate(-50%, -50%)
+    rotate(var(--angle))
+    translateX(var(--distance));
+}
+
+.energy-waves {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(96, 218, 251, 0.1) 0%,
+    transparent 50%
+  );
+  opacity: 0.3;
+  transition: all 0.1s ease;
+}
+
+.holographic-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(96, 218, 251, 0.05),
+    rgba(51, 153, 51, 0.05),
+    transparent
+  );
+  opacity: 0.1;
+  animation: hueRotate 10s linear infinite;
+}
+
+/* Animated Nodes */
+.skill-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.skill-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 10px;
+  height: 10px;
+  animation: nodePulse 4s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.node-core {
+  position: absolute;
+  inset: 0;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 10px var(--skill-accent));
+  z-index: 2;
+}
+
+.node-glow {
+  position: absolute;
+  inset: -10px;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(10px);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.node-connection {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--skill-accent),
+    transparent
+  );
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+  opacity: 0.1;
+}
+
+/* Container */
+.skills-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: 6rem;
+  text-align: center;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s var(--ease-out) forwards;
+}
+
+.label-number {
+  color: var(--skill-accent);
+  font-weight: 700;
+}
+
+.label-text {
+  color: var(--skill-secondary);
+  position: relative;
+}
+
+.label-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--skill-accent), transparent);
+  opacity: 0.3;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: lineGrow 1.5s var(--ease-out) forwards;
+  animation-delay: 0.5s;
+}
+
+.section-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  margin: 0 0 1.5rem 0;
+  position: relative;
+}
+
+.title-text,
+.title-highlight {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s var(--ease-out) forwards;
+}
+
+.title-text {
+  animation-delay: 0.3s;
+  color: var(--skill-secondary);
+}
+
+.title-highlight {
+  background: linear-gradient(
+    90deg,
+    var(--skill-accent),
+    var(--skill-frontend),
+    var(--skill-backend),
+    var(--skill-accent)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-delay: 0.6s;
+  animation-name: fadeInUp, textGradient;
+  animation-duration: 1s, 3s;
+  animation-timing-function: var(--ease-out), ease;
+  animation-fill-mode: forwards, none;
+  animation-iteration-count: 1, infinite;
+}
+
+.title-underline {
+  position: relative;
+  height: 3px;
+  max-width: 400px;
+  margin: 0 auto 2rem;
+  overflow: hidden;
+}
+
+.underline-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--skill-accent),
+    var(--skill-frontend),
+    var(--skill-backend)
+  );
+  animation: underlineReveal 2s var(--ease-out) forwards;
+  animation-delay: 1s;
+}
+
+.underline-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--skill-accent);
+  filter: blur(10px);
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 1.5s;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: var(--skill-secondary);
+  opacity: 0.7;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s var(--ease-out) forwards;
+  animation-delay: 0.9s;
+}
+
+/* Skill Categories */
+.skill-categories {
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.categories-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.category-btn {
+  position: relative;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: var(--skill-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInUp 0.6s var(--ease-out) forwards;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.category-btn.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.category-btn:hover {
+  transform: translateY(-5px);
+  border-color: var(--skill-accent);
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.category-btn.active {
+  background: linear-gradient(135deg, 
+    rgba(96, 218, 251, 0.2),
+    rgba(51, 153, 51, 0.2)
+  );
+  border-color: var(--skill-accent);
+  color: var(--skill-accent);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+}
+
+.category-icon {
+  font-size: 1.2rem;
+}
+
+.category-text {
+  position: relative;
+  z-index: 2;
+}
+
+.category-count {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.category-btn.active .category-count {
+  background: rgba(0, 255, 136, 0.2);
+}
+
+.category-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(0, 255, 136, 0.1),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-btn:hover .category-glow {
+  opacity: 1;
+}
+
+.category-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, 
+    var(--skill-accent),
+    transparent
+  ) border-box;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-btn.active .category-ripple {
+  opacity: 1;
+}
+
+.category-indicator {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.indicator-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  animation: 
+    slideRight 3s var(--ease-in-out) infinite,
+    pulse 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--skill-accent));
+}
+
+.indicator-trail {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--skill-accent), transparent);
+}
+
+/* Skills Visualization */
+.skills-visualization {
+  margin-bottom: 6rem;
+}
+
+.skill-graph {
+  position: relative;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  margin-bottom: 4rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.graph-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.graph-axes {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.graph-axes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.graph-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.graph-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+}
+
+.dot-core {
+  width: 12px;
+  height: 12px;
+  background: var(--color);
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px var(--color));
+}
+
+.dot-pulse {
+  position: absolute;
+  inset: -10px;
+  background: var(--color);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.graph-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    var(--skill-frontend),
+    var(--skill-backend),
+    var(--skill-tools)
+  );
+  opacity: 0.2;
+  animation: wave 3s ease-in-out infinite;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.skill-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(100px) scale(0.9);
+  animation: cardReveal 1s var(--ease-out) forwards;
+  animation-delay: var(--delay);
+  transition: all 0.6s var(--ease-out);
+  height: 220px;
+}
+
+.skill-card.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 100px rgba(96, 218, 251, 0.1);
+}
+
+/* Card Background */
+.skill-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.skill-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--skill-gradient, rgba(0, 0, 0, 0.8));
+}
+
+.skill-card-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.1;
+}
+
+.skill-card-glow {
+  position: absolute;
+  inset: -1px;
+  background: var(--skill-color);
+  border-radius: 21px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(10px);
+}
+
+.skill-card:hover .skill-card-glow {
+  opacity: 0.1;
+}
+
+/* Skill Icon */
+.skill-icon-wrapper {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 50px;
+  height: 50px;
+  z-index: 3;
+}
+
+.skill-icon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.skill-icon-orb {
+  position: absolute;
+  inset: -5px;
+  background: var(--skill-color);
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(10px);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.skill-icon-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.skill-icon-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--skill-color);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.skill-card:hover .skill-icon-particle {
+  animation: orbit 4s linear infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+/* Skill Info */
+.skill-info {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem;
+  padding-left: 7rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-header {
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--skill-secondary);
+}
+
+.skill-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.skill-years::before {
+  content: '⏱️ ';
+}
+
+.skill-level-label {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--skill-accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+}
+
+/* Skill Progress */
+.skill-progress-container {
+  margin-bottom: 1rem;
+}
+
+.skill-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.skill-level-text {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.skill-level-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--skill-color);
+}
+
+.skill-progress-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--skill-gradient);
+  border-radius: 3px;
+  transition: width 1.5s var(--ease-out);
+}
+
+.skill-progress-fill.animate {
+  width: var(--progress);
+}
+
+.progress-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, 
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shine 2s linear infinite;
+}
+
+.progress-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.progress-particle {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background: white;
+  opacity: 0.3;
+  animation: progressParticle 2s linear infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+
+.skill-progress-markers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.progress-marker {
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.progress-marker.active {
+  background: var(--skill-color);
+  box-shadow: 0 0 10px var(--skill-color);
+}
+
+/* Skill Tags */
+.skill-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.skill-tag {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.skill-tag.category {
+  background: rgba(96, 218, 251, 0.1);
+  color: var(--skill-frontend);
+}
+
+.skill-tag.experience {
+  background: rgba(51, 153, 51, 0.1);
+  color: var(--skill-backend);
+}
+
+.skill-tag.projects {
+  background: rgba(255, 153, 0, 0.1);
+  color: var(--skill-tools);
+}
+
+/* Hover Effects */
+.skill-hover-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hover-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(96, 218, 251, 0.1) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover .hover-glow {
+  opacity: 1;
+}
+
+.hover-ripple {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, 
+    rgba(96, 218, 251, 0.2) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: ripple 2s ease-out infinite;
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.skill-card:hover .hover-ripple {
+  opacity: 1;
+}
+
+.hover-sparkles {
+  position: absolute;
+  inset: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px white);
+}
+
+.skill-card:hover .sparkle {
+  animation: sparkle 1s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+/* Skill Connections */
+.skill-connections {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.connection {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--skill-color),
+    transparent
+  );
+  opacity: 0.1;
+}
+
+.connection-react {
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.connection-node {
+  left: 50%;
+  top: 50%;
+  width: 100px;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Skill Metrics */
+.skill-metrics {
+  margin-bottom: 6rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.metric-card {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-out);
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--skill-accent);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.metric-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.metric-content {
+  margin-bottom: 1rem;
+}
+
+.metric-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, var(--skill-accent), var(--skill-frontend));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.metric-progress {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.metric-progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--skill-accent), var(--skill-frontend));
+  animation: barFill 2s var(--ease-out) forwards;
+}
+
+/* Learning Path */
+.learning-path {
+  margin-bottom: 6rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.path-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.path-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--skill-accent);
+}
+
+.path-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.path-progress-bar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.path-progress-fill {
+  height: 100%;
+  width: 70%;
+  background: linear-gradient(90deg, var(--skill-accent), var(--skill-frontend));
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+.path-progress-label {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.path-timeline {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent,
+    var(--skill-accent),
+    transparent
+  );
+  opacity: 0.3;
+  transform: translateY(-50%);
+}
+
+.timeline-items {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-item {
+  text-align: center;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px var(--skill-accent));
+}
+
+.timeline-dot::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-content {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-year {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--skill-accent);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-skill {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Skill Comparison */
+.skill-comparison {
+  margin-bottom: 6rem;
+}
+
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.comparison-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--skill-accent);
+}
+
+.comparison-filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comparison-filter {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: var(--skill-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.comparison-filter:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.comparison-filter.active {
+  background: var(--skill-accent);
+  color: var(--skill-primary);
+  border-color: var(--skill-accent);
+}
+
+.comparison-chart {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  min-height: 300px;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3rem;
+  height: 200px;
+  padding: 0 2rem;
+}
+
+.chart-bar-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chart-bar {
+  width: 60px;
+  height: var(--height);
+  position: relative;
+  opacity: 0;
+  animation: barRise 1s var(--ease-out) forwards;
+  animation-delay: var(--delay);
+}
+
+.bar-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(to top, var(--skill-accent), var(--skill-frontend));
+  border-radius: 10px 10px 0 0;
+}
+
+.bar-glow {
+  position: absolute;
+  inset: -2px;
+  background: var(--skill-accent);
+  border-radius: 12px 12px 0 0;
+  opacity: 0.2;
+  filter: blur(5px);
+}
+
+.chart-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--skill-secondary);
+}
+
+.chart-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--skill-accent);
+}
+
+/* Interactive Legend */
+.skill-legend {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1rem 2rem;
+  z-index: 100;
+}
+
+.legend-items {
+  display: flex;
+  gap: 2rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  background: var(--color);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 5px var(--color));
+}
+
+.legend-text {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Floating Skill Orb */
+.skill-orb {
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 100px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--skill-accent), transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: -10px;
+  border: 2px solid var(--skill-accent);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: rotate 10s linear infinite;
+}
+
+.orb-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.orb-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--skill-accent);
+  border-radius: 50%;
+  animation: 
+    orbit 6s linear infinite,
+    pulse 2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes gridMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(40px); }
+}
+
+@keyframes scrollUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(var(--tx, 0), var(--ty, -20px));
+    opacity: 1;
+  }
+}
+
+@keyframes burstOut {
+  from {
+    transform: 
+      translate(-50%, -50%)
+      rotate(var(--angle))
+      translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: 
+      translate(-50%, -50%)
+      rotate(var(--angle))
+      translateX(var(--distance));
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes hueRotate {
+  from { filter: hue-rotate(0deg); }
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(20px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(20px) rotate(-360deg); }
+}
+
+@keyframes progressParticle {
+  from { 
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% { opacity: 1; }
+  to { 
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes progressPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes barRise {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--height);
+    opacity: 1;
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% { 
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== UTILITY ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes textGradient {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes underlineReveal {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes barFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes slideRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(100px); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .skill-orb {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 4rem 5%;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .categories-container {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+  
+  .category-btn {
+    flex-shrink: 0;
+  }
+  
+  .comparison-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .skill-legend {
+    display: none;
+  }
+  
+  .skill-card {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+  
+  .skill-info {
+    padding-left: 5rem;
+  }
+  
+  .skill-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    top: 1rem;
+    left: 1rem;
+  }
+  
+  .skill-icon {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
